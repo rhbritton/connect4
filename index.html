@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="classic" data-mode="classic">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connect Four</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow" id="mode-eyebrow">Local match</p>
+            <h1>Connect Four</h1>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="mode-picker" role="radiogroup" aria-label="Game mode">
+            <button type="button" class="mode-option is-active" data-mode="classic" role="radio" aria-checked="true">
+              Classic
+            </button>
+            <button type="button" class="mode-option" data-mode="chain" role="radio" aria-checked="false">
+              Chain Reaction
+            </button>
+          </div>
+
+          <div class="theme-picker" role="radiogroup" aria-label="Theme">
+            <button type="button" class="theme-option is-active" data-theme="classic" role="radio" aria-checked="true">
+              Classic
+            </button>
+            <button type="button" class="theme-option" data-theme="modern" role="radio" aria-checked="false">
+              Modern
+            </button>
+            <button type="button" class="theme-option" data-theme="light" role="radio" aria-checked="false">
+              Light
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel status-panel" aria-live="polite">
+          <div class="turn">
+            <span class="turn-disc" id="turn-disc" aria-hidden="true"></span>
+            <div>
+              <p class="label">Current turn</p>
+              <p class="turn-name" id="turn-name">Red</p>
+            </div>
+          </div>
+          <p class="status-text" id="status-text">Drop a disc in any open column.</p>
+
+          <div class="chain-meter" id="chain-meter" hidden>
+            <p class="label">Blast race · first to 24</p>
+            <div class="meter">
+              <div class="meter-row">
+                <span>Red</span>
+                <strong id="blast-1">0</strong>
+              </div>
+              <div class="meter-track"><span id="blast-bar-1"></span></div>
+              <div class="meter-row">
+                <span>Yellow</span>
+                <strong id="blast-2">0</strong>
+              </div>
+              <div class="meter-track player-2"><span id="blast-bar-2"></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="board-stage">
+          <div class="column-hints" id="column-hints" aria-hidden="true"></div>
+          <div class="board-shell" id="board-shell">
+            <div class="board" id="board" role="grid" aria-label="Connect Four board"></div>
+            <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+            <div class="chain-banner" id="chain-banner" hidden></div>
+          </div>
+        </section>
+
+        <aside class="panel side-panel">
+          <div class="scoreboard">
+            <div class="score-card" data-player="1">
+              <span class="score-disc player-1" aria-hidden="true"></span>
+              <div>
+                <p class="label">Red</p>
+                <p class="score-value" id="score-1">0</p>
+              </div>
+            </div>
+            <div class="score-card draws">
+              <span class="score-disc draw-mark" aria-hidden="true"></span>
+              <div>
+                <p class="label">Draws</p>
+                <p class="score-value" id="score-draw">0</p>
+              </div>
+            </div>
+            <div class="score-card" data-player="2">
+              <span class="score-disc player-2" aria-hidden="true"></span>
+              <div>
+                <p class="label">Yellow</p>
+                <p class="score-value" id="score-2">0</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="new-game">New game</button>
+            <button type="button" class="btn btn-ghost" id="reset-score">Reset score</button>
+          </div>
+
+          <p class="hint" id="mode-hint">Click a column, or press 1–7. Press N for a new game.</p>
+        </aside>
+      </main>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
